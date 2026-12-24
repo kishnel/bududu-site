@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bududu</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<style>
+:root{color-scheme:light;--sky:#c6e3ea;--sand:#f2deb4;--wet:#d9bd88;--sea:#1c6f86;--deep:#123f52;--ink:#402713;--orange:#f47b20;--paper:#fff9ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:600 17px/1.55 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:21px}p{margin:0;max-width:60ch}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid var(--orange);outline-offset:4px;border-radius:12px}
+section{position:relative;padding:clamp(56px,7vw,100px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto;position:relative}
+.get{display:inline-flex;align-items:center;min-height:58px;padding:0 30px;border-radius:99px;background:var(--orange);color:#2a1204;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 5px 0 #a94c0a}
+.get:active{transform:translateY(4px);box-shadow:0 1px 0 #a94c0a}
+.wave{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:clamp(28px,4.5vw,64px);display:block}
+
+/* hero */
+header{position:relative;height:min(100svh,860px);min-height:600px;background:var(--sky);overflow:hidden}
+.scene{position:absolute;left:50%;bottom:0;width:max(100%,calc(min(100svh,860px)*1.883));aspect-ratio:2200/1169;transform:translateX(-50%)}
+.scene>img{width:100%;height:100%}
+.scene .bud{position:absolute;left:44%;top:41%;width:29%}
+.cloud{position:absolute;top:13%;left:52%;width:clamp(90px,11vw,170px);animation:drift 50s ease-in-out infinite alternate}
+nav{position:absolute;z-index:3;top:18px;right:max(5vw,18px);display:flex;gap:10px}
+nav>*{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--paper);text-decoration:none;font-weight:800;font-size:16px}
+.title{position:absolute;z-index:2;left:max(5vw,18px);top:clamp(76px,11vh,110px);width:min(520px,calc(100% - 36px))}
+h1{font-size:clamp(68px,10vw,132px);letter-spacing:-.03em;line-height:.9}
+.title p{font-size:clamp(19px,2vw,24px);line-height:1.35;margin:14px 0 24px;max-width:25ch}
+.title small{display:block;font-size:15px;margin-top:14px}
+
+/* puppet */
+.bud{position:relative;aspect-ratio:1}
+.bud img{position:absolute;inset:0;width:100%;height:100%}
+.bud::before{content:"";position:absolute;left:28%;right:25%;top:69%;height:7%;border-radius:50%;background:#40271340}
+.flip{transform:scaleX(-1)}
+.wave1{transform-origin:58.75% 52.5%;animation:wave 3.6s ease-in-out infinite}
+.wave2{transform-origin:40% 51.25%;animation:snap 4.4s ease-in-out infinite}
+.nod{transform-origin:52% 50.75%;animation:nod 5s ease-in-out infinite}
+.hop{animation:hop .55s ease-out}
+@keyframes wave{0%,55%,100%{rotate:0deg}65%,85%{rotate:-22deg}75%,95%{rotate:10deg}}
+@keyframes snap{0%,60%,100%{rotate:0deg}75%{rotate:14deg}}
+@keyframes nod{0%,70%,100%{rotate:0deg}80%{rotate:7deg}}
+@keyframes hop{35%{translate:0 -16%}70%{translate:0 0;scale:1.05 .93}}
+@keyframes drift{to{translate:22vw 0}}
+
+/* trash */
+.trash{position:absolute;z-index:4;width:clamp(58px,6.4vw,86px);aspect-ratio:1;filter:drop-shadow(0 7px 3px #40271355);transition:scale .2s}
+.trash:hover{scale:1.15}
+.trash img{width:100%;height:100%;object-fit:contain}
+.trash[hidden]{display:none}
+.fly{position:fixed;z-index:20;pointer-events:none;object-fit:contain;transition:all .6s cubic-bezier(.5,-.3,.6,1)}
+#hud{position:fixed;z-index:10;left:50%;bottom:max(14px,env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--paper);box-shadow:0 3px 14px #0003;font-weight:900;text-decoration:none;white-space:nowrap}
+#slots{display:flex;gap:4px}#slots[hidden]{display:none}
+#slots i{width:28px;height:28px;border-radius:50%;border:2px dashed #40271366;display:grid;place-items:center}
+#slots i.on{border-color:transparent}#slots img{width:26px;height:26px;object-fit:contain}
+
+/* video */
+.play{padding-bottom:clamp(110px,12vw,180px)}
+.play .in{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.phone{background:#17120e;border-radius:clamp(22px,3.4vw,46px);padding:clamp(7px,.9vw,12px);box-shadow:0 18px 0 -6px #c9a96c,0 0 0 2px #5b4a3c inset}
+video{display:block;width:100%;aspect-ratio:1280/590;object-fit:cover;border-radius:clamp(16px,2.7vw,36px);background:#e8d29d}
+.play p{margin-top:16px}#sound{margin-top:20px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:800}
+
+/* shells */
+.shells{background:var(--sea);color:#fff;padding-bottom:clamp(110px,12vw,180px)}
+.shells .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,60px);align-items:center}
+.stage{position:relative}.stage::after{content:"";position:absolute;inset:14% 5% 12%;background:var(--sand);border-radius:47% 53% 50% 50%/56% 52% 48% 44%}
+.stage .bud{z-index:1;width:112%;margin:-6%}
+#rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 22px}
+#rack button{aspect-ratio:1;border-radius:20px;background:#ffffff24;overflow:hidden}
+#rack img{width:100%;height:100%;object-fit:contain;padding:16%}
+#rack [aria-pressed=true]{background:var(--paper);box-shadow:0 0 0 4px var(--orange)}
+#what{min-height:84px}#what b{display:block;font-size:24px;font-weight:900}
+
+/* animals */
+.animals{background:var(--sand);padding-bottom:clamp(110px,12vw,180px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}.arrows button{width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+#cards{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px calc(50% - 50vw) 0;padding:0 max(5vw,18px,calc(50vw - 590px)) 14px;scroll-padding-inline:max(5vw,18px,calc(50vw - 590px));scrollbar-width:none}
+#cards article{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:var(--paper);border-radius:28px;padding:18px 22px 24px}
+#cards img{width:100%;height:210px;object-fit:contain;margin-bottom:12px}
+#cards em{font-size:15px;display:block;margin:2px 0 10px}#cards p{font-size:16px;line-height:1.45}
+
+/* beaches */
+.beaches{background:var(--deep);color:#fff;padding-bottom:clamp(110px,12vw,180px)}
+.beaches .in>p{margin-top:14px}
+#places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+#places img{border-radius:24px;width:100%;aspect-ratio:734/390;object-fit:cover}
+#places h3{font-size:27px;margin:16px 0 2px}#places b{color:#ffc58f}#places p{font-size:16px;margin-top:8px}
+
+/* finish */
+.end{background:#f6e2bf;min-height:640px;padding-bottom:130px}
+.end .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center}
+.end p{margin:16px 0 24px}
+.qr{display:flex;gap:16px;align-items:center;margin-top:26px;max-width:340px;font-size:16px;line-height:1.35}.qr img{flex:none;width:128px;background:#fff;padding:9px;border-radius:16px;image-rendering:pixelated}
+#bin{position:relative;display:block;width:min(100%,380px);margin:auto;text-align:center;font-weight:900;font-size:20px}
+#bin span{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:#8fd36a80}#bin img{width:72%}
+#bin output{display:block;margin-top:14px}
+#helper{position:absolute;right:-6%;bottom:2%;width:52%}#bin.done span{background:#ffd34d}
+footer{background:var(--ink);color:var(--paper);padding:34px max(5vw,18px) 100px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer div div{display:flex;flex-wrap:wrap;gap:8px 24px}
+
+@media(max-width:760px){
+ header{height:min(100svh,780px)}
+ .scene{width:auto;height:62%;left:auto;right:-34%;transform:none}
+ .scene .bud{left:37%;top:34%;width:40%}
+ .cloud{top:45%;left:8%}
+ .play .in,.shells .in,.end .in,#places{grid-template-columns:minmax(0,1fr)}
+ .stage{width:min(76%,320px);margin:auto}
+ #slots i{width:22px;height:22px}#slots img{width:21px;height:21px}
+ .qr{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<header id="top">
+ <div class="scene"><img src="a/beach.webp" alt="A sandy beach with pine trees and a calm sea"><div class="flip" style="position:absolute;inset:0;pointer-events:none"></div></div>
+ <img class="cloud" src="a/cloud.webp" alt="">
+ <nav><button id="music" aria-pressed="false">Play music</button><a href="https://kishnel.github.io/bududu-site/it/" lang="it">Italiano</a></nav>
+ <div class="title"><h1>Bududu</h1><p>A little hermit crab with a whole beach to clean up.</p>
+ <a class="get" href="https://apps.apple.com/app/id6837361056">Get it on the App Store</a><small>Free to start. For iPhone.</small></div>
+</header>
+
+<section class="play"><div class="in">
+ <div class="phone"><video id="vid" src="a/preview.mp4" poster="a/poster.jpg" muted loop playsinline controls preload="metadata" aria-label="Bududu being played on an iPhone"></video></div>
+ <div><h2>Tilt your iPhone and off he goes</h2><p>Pick up the trash and it follows Bududu in a chain. Get it all to the recycling bin, and tap for a dash when a seagull gets too close.</p><p>Prefer your thumbs? There is a joystick too.</p><button id="sound">Watch with sound</button></div>
+</div></section>
+
+<section class="shells"><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9bd88" d="M0 60V22Q100-6 220 16T460 14T700 18T960 8T1200 20V60Z"/><path fill="#fff" d="M0 60V36Q100 8 220 30T460 28T700 32T960 22T1200 34V60Z"/><path fill="#1c6f86" d="M0 60V42Q100 14 220 36T460 34T700 38T960 28T1200 40V60Z"/></svg>
+ <div class="in"><div class="stage" id="stage"></div>
+ <div><h2>Try on his shells</h2><p style="margin-top:14px">Win stars to collect them. Most give Bududu a power, and every power has a price.</p><div id="rack"></div><p id="what" aria-live="polite"></p></div></div>
+</section>
+
+<section class="animals"><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 60V30Q140 52 300 30T620 26T900 34T1200 24V60Z"/><path fill="#f2deb4" d="M0 60V37Q140 59 300 37T620 33T900 41T1200 31V60Z"/></svg>
+ <div class="in"><div class="head"><div><h2>Who else lives here</h2><p style="margin-top:14px">Each one is a real species from the coast of Sardinia.</p></div>
+ <div class="arrows"><button id="prev" aria-label="Previous animals"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l-7 7 7 7"/></svg></button><button id="next" aria-label="Next animals"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l7 7-7 7"/></svg></button></div></div>
+ <div id="cards" tabindex="0" aria-label="Animal cards"></div></div>
+</section>
+
+<section class="beaches"><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#d9bd88" d="M0 60V18Q160 40 330 18T640 22T930 14T1200 26V60Z"/><path fill="#fff" d="M0 60V32Q160 54 330 32T640 36T930 28T1200 40V60Z"/><path fill="#123f52" d="M0 60V38Q160 60 330 38T640 42T930 34T1200 46V60Z"/></svg>
+ <div class="in"><h2>Three real beaches, 40 levels</h2><p>All drawn by hand, all near Cagliari. The first beach is free, and one purchase opens the rest. No ads, no subscription.</p><div id="places"></div></div>
+</section>
+
+<section class="end" id="end"><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 60V30Q140 52 300 30T620 26T900 34T1200 24V60Z"/><path fill="#f6e2bf" d="M0 60V37Q140 59 300 37T620 33T900 41T1200 31V60Z"/></svg>
+ <div class="in"><div><h2 id="endh">Now empty your claws</h2><p id="endp">Picked up any trash on the way down? Drop it in the bin.</p><a class="get" href="https://apps.apple.com/app/id6837361056">Get it on the App Store</a>
+ <div class="qr"><img src="a/qr.png" alt="QR code that opens Bududu on the App Store"><span>On a computer? Point your iPhone camera here.</span></div></div>
+ <button id="bin"><span><img src="a/bin.webp" alt="Recycling bin"></span><i id="helper"></i><output id="binout">Tap to drop the trash</output></button></div>
+</section>
+
+<footer><div class="in"><span>Made by Marcello and Mauro</span><div><a href="https://kishnel.github.io/bududu-site/support.html">Support</a><a href="https://kishnel.github.io/bududu-site/privacy.html">Privacy</a><a href="https://kishnel.github.io/bududu-site/it/" lang="it">Italiano</a></div></div></footer>
+
+<a id="hud" href="#end"><span id="slots"></span><span id="count"></span></a>
+
+<script>{
+const $=s=>document.querySelector(s), calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const puppet=shell=>`<div class="bud"><img src="a/b-back-claw.webp" alt=""><img class="shell" src="a/b-${shell}.webp" alt=""><img src="a/b-body.webp" alt=""><img class="wave1" src="a/b-left-pincer.webp" alt=""><img src="a/b-legs-right.webp" alt=""><img class="nod" src="a/b-head.webp" alt=""><img src="a/b-legs-left.webp" alt=""><img class="wave2" src="a/b-right-pincer.webp" alt=""></div>`
+const hop=el=>{el.classList.remove('hop');void el.offsetWidth;el.classList.add('hop')}
+const sfx=n=>{const a=new Audio(`a/${n}.mp3`);a.volume=.6;a.play().catch(()=>{})}
+
+const flip=$('.scene .flip');flip.outerHTML=puppet('cap2');const hero=$('.scene .bud');hero.classList.add('flip')
+
+const shells=[['cap2','Cap','His first one. No power, plenty of style.'],['fries','Fries','Seagulls leave you alone, but you lose all your trash when hit.'],['glass2','Plastic Glass','Whirlpools can’t pull you, but balls throw you farther.'],['coffee_cup2','Coffee Cup','Faster, with a quicker dash, but you slide on turns.'],['bottle_cap','Bottle Cap','One more heart, but a slower dash.'],['doll','Doll','Crabs and sea urchins leave you alone, but you are easier to hit.'],['bucket2','Bucket','Keep your trash when hit and reach farther, but you are slower.'],['funnel','Funnel','Wind can’t push you, but whirlpools pull harder.'],['coconut','Coconut','Lightning can’t stun you, but you are a bit slower.'],['santa','Santa Hat','Only around in the holidays.']]
+$('#stage').innerHTML=puppet('cap2');$('#helper').innerHTML=puppet('cap2');$('#helper .bud').classList.add('flip')
+$('#rack').innerHTML=shells.map(s=>`<button aria-label="${s[1]}" aria-pressed="false"><img src="a/s-${s[0]}.webp" alt=""></button>`).join('')
+const wear=i=>{const s=shells[i];document.querySelectorAll('.shell').forEach(e=>e.src=`a/b-${s[0]}.webp`);[...$('#rack').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#what').innerHTML=`<b>${s[1]}</b>${s[2]}`;hop($('#stage .bud'))}
+;[...$('#rack').children].forEach((b,i)=>b.onclick=()=>wear(i));wear(0)
+
+const animals=[['otto','Otto Fenicotto','Greater flamingo','Otto can stand on one leg for hours. Flamingos are pink because of the tiny shrimp they eat.'],['crab','Bad Crab','Mediterranean green crab','Grumpy and always sideways. He snaps his pincers at anyone who comes near his patch of sand.'],['airone','Airone Lollone','Cattle egret','He trips over his own feet, but never gives up a walk on the beach.'],['tore','Tore Torpedine','Common torpedo ray','He lies flat in the shallow water and gives a zap to anyone who gets too close.'],['pino','Pino Vespa','Paper wasp','Only female wasps can sting, but Pino likes to pretend.'],['gull','Seagull','Yellow-legged gull','Loud, hungry and fearless. It can snatch a sandwich right out of your hand.'],['ciccio','Ciccio','Sea urchin','He covers himself with bits of shell and seaweed to hide from the sun. His spines really sting.'],['lella','Lella Patella','Mediterranean limpet','She sits on her rock at Giorgino and always has a smile for Bududu.']]
+const cards=$('#cards')
+cards.innerHTML=animals.map(a=>`<article><img src="a/${a[0]}.webp" alt=""><h3>${a[1]}</h3><em>${a[2]}</em><p>${a[3]}</p></article>`).join('')
+const slide=d=>cards.scrollBy({left:d*318,behavior:calm?'auto':'smooth'})
+$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1)
+cards.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();slide(d)}}
+
+$('#places').innerHTML=[['giorgino','George Eno','6 levels, free','A hundred years ago, Giorgino was Cagliari’s main beach, before everyone moved to the Poetto.'],['poetto','Poetto','20 levels','About 8 km of sand under the Devil’s Saddle, the rock that Lucifer is said to have dropped.'],['solanas','Solanas','14 levels','A quiet bay where a river meets the sea and a clumsy heron goes for walks.']].map(p=>`<article><img src="a/${p[0]}.webp" alt="Drawing of the beach"><h3>${p[1]}</h3><b>${p[2]}</b><p>${p[3]}</p></article>`).join('')
+
+const trash=[['can','can','header','62%','84%'],['flipflop','flip-flop','.play','5%','83%'],['bottle','bottle','.play','76%','80%'],['chips','bag of chips','.shells','91%','5%'],['cup','cup','.animals','70%','88%'],['ciggie','cigarette end','.animals','10%','87%'],['foodbox','food box','.beaches','84%','7%'],['straw','straw','.beaches','46%','87%']]
+let got=0,binned=0
+$('#slots').innerHTML=trash.map(()=>'<i></i>').join('')
+const tell=()=>{$('#slots').hidden=!got;$('#count').textContent=binned===8?'All clean!':got?`${got}/8`:'Pick up the trash';$('#hud').setAttribute('aria-label',`${got} of 8 pieces of trash picked up. Go to the bin.`)}
+tell()
+const fly=(src,from,to,end)=>{if(calm)return end();const f=new Image;f.src=src;f.className='fly';const put=r=>Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});put(from);document.body.append(f);f.getBoundingClientRect();put(to);setTimeout(()=>{f.remove();end()},600)}
+trash.forEach(([pic,name,where,x,y])=>{const b=document.createElement('button');b.className='trash';b.setAttribute('aria-label',`Pick up the ${name}`);b.style.left=`min(${x},calc(100% - 76px))`;b.style.top=y;b.innerHTML=`<img src="a/${pic}.webp" alt="">`
+ b.onclick=()=>{const s=$('#slots').children[got++],r=b.getBoundingClientRect();b.hidden=true;sfx('pick');hop(hero);tell();fly(`a/${pic}.webp`,r,s.getBoundingClientRect(),()=>{s.className='on';s.innerHTML=`<img src="a/${pic}.webp" alt="">`});if(got===8)$('#endp').textContent='You got all eight pieces. Drop them in the bin.'}
+ $(where).append(b)})
+$('#bin').onclick=()=>{const full=[...$('#slots').children].filter(s=>s.className==='on'),out=$('#binout')
+ if(binned===8)return
+ if(!full.length){out.textContent=binned?`${8-binned} still on the beach`:'Nothing to drop yet. Look up the page!';return}
+ const to=$('#bin img').getBoundingClientRect(),mid={left:to.left+to.width/2-20,top:to.top+to.height/4,width:40,height:40}
+ sfx('dump');full.forEach(s=>{const i=s.firstChild,r=i.getBoundingClientRect();s.className='gone';i.style.opacity=.25;fly(i.src,r,mid,()=>{})});binned+=full.length
+ if(binned===8){setTimeout(()=>sfx('win'),900);$('#endh').textContent='The beach is clean!';$('#endp').textContent='Bududu says thank you. He has 40 more levels to go.';$('#bin').className='done';hop($('#helper .bud'));out.textContent='8 out of 8'}else out.textContent=`${binned} in the bin, ${8-binned} still on the beach`
+ tell()}
+
+const song=new Audio('a/theme.mp3'),vid=$('#vid');song.loop=true;song.volume=.5;song.preload='none'
+const setSong=on=>{on?song.play().catch(()=>{}):song.pause();$('#music').textContent=on?'Stop music':'Play music';$('#music').setAttribute('aria-pressed',on)}
+$('#music').onclick=()=>{vid.muted=true;setSong(song.paused)}
+$('#sound').onclick=()=>{setSong(false);vid.muted=false;vid.currentTime=0;vid.play().catch(()=>{})}
+if(!calm){const seen=new IntersectionObserver(([e])=>e.isIntersecting?vid.play().catch(()=>{}):vid.pause(),{threshold:.4});seen.observe(vid)}
+}</script></body></html>
