@@ -9,8 +9,9 @@
 <meta property="og:image" content="https://bududu.app/a/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../a/s-cap2.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="preload" href="../a/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Nunito;src:url("../a/nunito.woff2") format("woff2");font-weight:600 900;font-display:swap}
 :root{color-scheme:light;--sky:#c6e3ea;--sand:#f2deb4;--wet:#d9bd88;--sea:#1c6f86;--deep:#123f52;--ink:#402713;--orange:#f47b20;--paper:#fff9ec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -23,8 +24,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 :focus-visible{outline:4px solid var(--orange);outline-offset:4px;border-radius:12px}
 section{position:relative;padding:clamp(56px,7vw,100px) max(5vw,18px)}
 .in{max-width:1180px;margin:auto;position:relative}
-.get{display:inline-flex;align-items:center;min-height:58px;padding:0 30px;border-radius:99px;background:var(--orange);color:#2a1204;font-weight:900;font-size:20px;text-decoration:none;box-shadow:0 5px 0 #a94c0a}
-.get:active{transform:translateY(4px);box-shadow:0 1px 0 #a94c0a}
+.get{display:inline-block;border-radius:9px}.get img{width:180px;height:60px}
 .wave{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:clamp(28px,4.5vw,64px);display:block}
 
 /* hero */
@@ -38,7 +38,7 @@ nav>*{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radi
 .title{position:absolute;z-index:2;left:max(5vw,18px);top:clamp(76px,11vh,110px);width:min(520px,calc(100% - 36px))}
 h1{font-size:clamp(68px,10vw,132px);letter-spacing:-.03em;line-height:.9}
 .title p{font-size:clamp(19px,2vw,24px);line-height:1.35;margin:14px 0 24px;max-width:25ch}
-.title small{display:block;font-size:15px;margin-top:14px}
+.title small{display:block;font-size:15px;margin-top:18px}
 
 /* puppet */
 .bud{position:relative;aspect-ratio:1}
@@ -110,7 +110,7 @@ video{display:block;width:100%;aspect-ratio:1280/590;object-fit:cover;border-rad
 #bin output{display:block;margin-top:14px}
 #helper{position:absolute;right:-6%;bottom:2%;width:52%}#bin.done span{background:#ffd34d}
 footer{background:var(--ink);color:var(--paper);padding:34px max(5vw,18px) 100px}
-footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer div div{display:flex;flex-wrap:wrap;gap:8px 24px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}footer div div{display:flex;flex-wrap:wrap;gap:8px 24px}footer small{flex-basis:100%;font-size:13px;opacity:.75}
 
 @media(max-width:760px){
  header{height:min(100svh,780px)}
@@ -130,7 +130,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
  <img class="cloud" src="../a/cloud.webp" alt="">
  <nav><button id="music" aria-pressed="false">Musica</button><a href="../" lang="en">English</a></nav>
  <div class="title"><h1>Bududu</h1><p>Un piccolo paguro con un’intera spiaggia da ripulire.</p>
- <a class="get" href="https://apps.apple.com/app/id6837361056">Scaricalo dall’App Store</a><small>Si inizia gratis. Per iPhone.</small></div>
+ <a class="get" href="https://apps.apple.com/app/id6837361056"><img src="../a/badge-it.svg" alt="Scarica su App Store"></a><small>Si inizia gratis. Per iPhone.</small></div>
 </header>
 
 <section class="play"><div class="in">
@@ -154,12 +154,12 @@ footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 </section>
 
 <section class="end" id="end"><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 60V30Q140 52 300 30T620 26T900 34T1200 24V60Z"/><path fill="#f6e2bf" d="M0 60V37Q140 59 300 37T620 33T900 41T1200 31V60Z"/></svg>
- <div class="in"><div><h2 id="endh">Ora svuota le chele</h2><p id="endp">Hai raccolto rifiuti lungo la strada? Buttali nel bidone.</p><a class="get" href="https://apps.apple.com/app/id6837361056">Scaricalo dall’App Store</a>
+ <div class="in"><div><h2 id="endh">Ora svuota le chele</h2><p id="endp">Hai raccolto rifiuti lungo la strada? Buttali nel bidone.</p><a class="get" href="https://apps.apple.com/app/id6837361056"><img src="../a/badge-it.svg" alt="Scarica su App Store"></a>
  <div class="qr"><svg viewBox="0 0 31 31" role="img" aria-label="Codice QR che apre Bududu sull’App Store" shape-rendering="crispEdges"><path fill="#000" d="M1 1h7v1h-7zM12 1h1v1h-1zM15 1h1v1h-1zM18 1h4v1h-4zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM14 2h1v1h-1zM19 2h3v1h-3zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM19 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h2v1h-2zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h2v1h-2zM18 6h1v1h-1zM20 6h2v1h-2zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM11 8h2v1h-2zM17 8h3v1h-3zM21 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM13 9h1v1h-1zM18 9h1v1h-1zM20 9h2v1h-2zM25 9h1v1h-1zM28 9h1v1h-1zM2 10h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h2v1h-2zM21 10h4v1h-4zM26 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM6 11h4v1h-4zM15 11h3v1h-3zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h3v1h-3zM3 12h3v1h-3zM9 12h2v1h-2zM13 12h3v1h-3zM17 12h2v1h-2zM22 12h3v1h-3zM28 12h1v1h-1zM1 13h2v1h-2zM7 13h3v1h-3zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h2v1h-2zM21 13h4v1h-4zM26 13h1v1h-1zM28 13h2v1h-2zM4 14h2v1h-2zM8 14h4v1h-4zM13 14h1v1h-1zM15 14h2v1h-2zM18 14h2v1h-2zM21 14h3v1h-3zM26 14h1v1h-1zM29 14h1v1h-1zM1 15h1v1h-1zM3 15h2v1h-2zM6 15h3v1h-3zM11 15h1v1h-1zM13 15h2v1h-2zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM25 15h2v1h-2zM28 15h2v1h-2zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h2v1h-2zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM2 17h1v1h-1zM4 17h4v1h-4zM9 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM18 17h7v1h-7zM26 17h1v1h-1zM28 17h2v1h-2zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM11 18h2v1h-2zM14 18h1v1h-1zM23 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h2v1h-2zM15 19h2v1h-2zM18 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM28 19h2v1h-2zM2 20h1v1h-1zM4 20h2v1h-2zM8 20h1v1h-1zM11 20h2v1h-2zM14 20h2v1h-2zM18 20h5v1h-5zM24 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h5v1h-5zM9 21h2v1h-2zM12 21h1v1h-1zM15 21h4v1h-4zM21 21h5v1h-5zM9 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM20 22h2v1h-2zM25 22h1v1h-1zM27 22h3v1h-3zM1 23h7v1h-7zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h3v1h-3zM23 23h1v1h-1zM25 23h2v1h-2zM28 23h2v1h-2zM1 24h1v1h-1zM7 24h1v1h-1zM10 24h4v1h-4zM18 24h2v1h-2zM21 24h1v1h-1zM25 24h2v1h-2zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h3v1h-3zM13 25h1v1h-1zM16 25h3v1h-3zM21 25h5v1h-5zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM12 26h2v1h-2zM18 26h1v1h-1zM20 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h2v1h-2zM12 27h2v1h-2zM15 27h1v1h-1zM17 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h3v1h-3zM29 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM10 28h2v1h-2zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h3v1h-3zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h2v1h-2zM12 29h1v1h-1zM14 29h1v1h-1zM19 29h3v1h-3zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h2v1h-2z"/></svg><span>Sei al computer? Inquadra qui con la fotocamera dell’iPhone.</span></div></div>
  <button id="bin"><span><img src="../a/bin.webp" alt="Bidone del riciclo"></span><i id="helper"></i><output id="binout">Tocca per buttare i rifiuti</output></button></div>
 </section>
 
-<footer><div class="in"><span>Fatto da Marcello e Mauro</span><div><a href="support.html">Assistenza</a><a href="privacy.html">Privacy</a><a href="../" lang="en">English</a></div></div></footer>
+<footer><div class="in"><span>Fatto da Marcello e Mauro</span><div><a href="support.html">Assistenza</a><a href="privacy.html">Privacy</a><a href="../" lang="en">English</a></div><small>Apple, il logo Apple e iPhone sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi e regioni. App Store è un marchio di servizio di Apple Inc.</small></div></footer>
 
 <a id="hud" href="#end"><span id="slots"></span><span id="count"></span></a>
 
